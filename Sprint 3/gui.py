@@ -7,10 +7,12 @@ from board import Board
 from game import AutomatedGame, ManualGame, load_recording
 from move import Move
 
+from json import JSONDecodeError
+
 
 class GUI:
     AUTOMATED_TURN_DELAY_MS = 400
-    REPLAY_FRAME_DELAY_MS = 400
+    REPLAY_FRAME_DELAY_MS = 450
     RECORDING_PATH = Path(__file__).resolve().with_name("recording.txt")
 
     def __init__(self, root):
@@ -224,7 +226,7 @@ class GUI:
         self._hide_replay_tooltip()
         try:
             mode, boards = load_recording(self.RECORDING_PATH)
-        except FileNotFoundError:
+        except (FileNotFoundError, JSONDecodeError):
             messagebox.showinfo(
                 "No recording yet",
                 "Check Record Game and start a game to make a recording.",
